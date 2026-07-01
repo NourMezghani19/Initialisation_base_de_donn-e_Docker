@@ -1,82 +1,121 @@
+-- ============================================================
+-- loyalty_platform : schéma corrigé
+-- - remplace les ENUM par la table générique code_reference
+-- - ajoute la table inscription (manquante)
+-- ============================================================
+
 CREATE DATABASE IF NOT EXISTS loyalty_platform;
 USE loyalty_platform;
 
-CREATE TABLE utilisateur (
-  id_utilisateur INT AUTO_INCREMENT PRIMARY KEY,
-  nom VARCHAR(100) NOT NULL,
-  prenom VARCHAR(100) NOT NULL,
-  mot_de_passe VARCHAR(255) NOT NULL,
-  date_naissance DATE,
-  sexe ENUM('M','F'),
-  email VARCHAR(150) UNIQUE NOT NULL,
-  telephone VARCHAR(20),
-  date_inscription DATETIME DEFAULT CURRENT_TIMESTAMP
+-- ------------------------------------------------------------
+-- Table de référence générique (remplace tous les ENUM)
+-- ------------------------------------------------------------
+CREATE TABLE code_reference (
+  id_ref          INT AUTO_INCREMENT PRIMARY KEY,
+  ref_domaine     VARCHAR(50)  NOT NULL,
+  ref_abrev       VARCHAR(50)  NOT NULL,
+  ref_valeur      VARCHAR(250) NOT NULL,
+  ref_description VARCHAR(250),
+  ordre_tri       INT,
+  UNIQUE KEY uq_code_reference (ref_domaine, ref_abrev)
+);
+
+CREATE TABLE administrateur (
+  id_admin      INT AUTO_INCREMENT PRIMARY KEY,
+  nom           VARCHAR(100) NOT NULL,
+  email         VARCHAR(150) UNIQUE NOT NULL,
+  mot_de_passe  VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE partenaire (
-  id_partenaire INT AUTO_INCREMENT PRIMARY KEY,
-  nom_etablissement VARCHAR(200) NOT NULL,
-  mot_de_passe VARCHAR(255) NOT NULL,
-  secteur_activite VARCHAR(100),
-  adresse TEXT,
-  email_contact VARCHAR(150) UNIQUE NOT NULL,
-  statut_abonnement ENUM('ACTIF','SUSPENDU','EXPIRE') DEFAULT 'ACTIF',
-  date_creation DATETIME DEFAULT CURRENT_TIMESTAMP
+  id_partenaire      INT AUTO_INCREMENT PRIMARY KEY,
+  nom_etablissement  VARCHAR(200) NOT NULL,
+  mot_de_passe       VARCHAR(255) NOT NULL,
+  secteur_activite   VARCHAR(100),
+  adresse            TEXT,
+  email_contact      VARCHAR(150) UNIQUE NOT NULL,
+  date_creation      DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE utilisateur (
+  id_utilisateur   INT AUTO_INCREMENT PRIMARY KEY,
+  nom              VARCHAR(100) NOT NULL,
+  prenom           VARCHAR(100) NOT NULL,
+  mot_de_passe     VARCHAR(255) NOT NULL,
+  date_naissance   DATE,
+  id_genre         INT,
+  email            VARCHAR(150) UNIQUE NOT NULL,
+  telephone        VARCHAR(20),
+  date_inscription DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (id_genre) REFERENCES code_reference(id_ref) ON DELETE SET NULL
+);
+
+CREATE TABLE inscription (
+  id_inscription        INT AUTO_INCREMENT PRIMARY KEY,
+  id_utilisateur        INT NOT NULL,
+  id_partenaire         INT NOT NULL,
+  date_inscription      DATETIME DEFAULT CURRENT_TIMESTAMP,
+  id_statut_inscription INT NOT NULL,
+  FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur) ON DELETE CASCADE,
+  FOREIGN KEY (id_partenaire)  REFERENCES partenaire(id_partenaire)   ON DELETE CASCADE,
+  FOREIGN KEY (id_statut_inscription) REFERENCES code_reference(id_ref) ON DELETE RESTRICT
 );
 
 CREATE TABLE type_abonnement (
   id_type_abonnement INT AUTO_INCREMENT PRIMARY KEY,
-  nom VARCHAR(100) NOT NULL,
-  id_partenaire INT NOT NULL,
+  nom                VARCHAR(100) NOT NULL,
+  id_partenaire      INT NOT NULL,
   FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE
-);
-
-CREATE TABLE qr_code (
-  id_qr INT AUTO_INCREMENT PRIMARY KEY,
-  id_utilisateur INT NOT NULL,
-  id_partenaire INT NOT NULL,
-  code_chiffre VARCHAR(255) UNIQUE NOT NULL,
-  etat ENUM('ACTIF','INACTIF') DEFAULT 'ACTIF',
-  date_generation DATETIME DEFAULT CURRENT_TIMESTAMP,
-  date_expiration DATETIME,
-  FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur) ON DELETE CASCADE,
-  FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE,
-  UNIQUE KEY uq_qr (id_utilisateur, id_partenaire)
 );
 
 CREATE TABLE abonnement (
-  id_abonnement INT AUTO_INCREMENT PRIMARY KEY,
-  id_utilisateur INT NOT NULL,
-  id_partenaire INT NOT NULL,
-  id_type_abonnement INT NOT NULL,
-  date_debut DATE NOT NULL,
-  date_fin DATE NOT NULL,
-  statut ENUM('ACTIF','EXPIRÉ','SUSPENDU') DEFAULT 'ACTIF',
+  id_abonnement        INT AUTO_INCREMENT PRIMARY KEY,
+  id_utilisateur       INT NOT NULL,
+  id_partenaire        INT NOT NULL,
+  id_type_abonnement   INT NOT NULL,
+  date_debut           DATE NOT NULL,
+  date_fin             DATE NOT NULL,
+  id_statut_abonnement INT NOT NULL,
+  prix                 FLOAT,
+  description          VARCHAR(255),
+  FOREIGN KEY (id_utilisateur)     REFERENCES utilisateur(id_utilisateur)         ON DELETE CASCADE,
+  FOREIGN KEY (id_partenaire)      REFERENCES partenaire(id_partenaire)           ON DELETE CASCADE,
+  FOREIGN KEY (id_type_abonnement) REFERENCES type_abonnement(id_type_abonnement) ON DELETE CASCADE,
+  FOREIGN KEY (id_statut_abonnement) REFERENCES code_reference(id_ref)            ON DELETE RESTRICT
+);
+
+CREATE TABLE qr_code (
+  id_qr            INT AUTO_INCREMENT PRIMARY KEY,
+  id_utilisateur   INT NOT NULL,
+  id_partenaire    INT NOT NULL,
+  code_chiffre     VARCHAR(255) UNIQUE NOT NULL,
+  id_etat          INT NOT NULL,
+  date_generation  DATETIME DEFAULT CURRENT_TIMESTAMP,
+  date_expiration  DATETIME,
   FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur) ON DELETE CASCADE,
-  FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE,
-  FOREIGN KEY (id_type_abonnement) REFERENCES type_abonnement(id_type_abonnement) ON DELETE CASCADE
+  FOREIGN KEY (id_partenaire)  REFERENCES partenaire(id_partenaire)   ON DELETE CASCADE,
+  FOREIGN KEY (id_etat)        REFERENCES code_reference(id_ref)      ON DELETE RESTRICT,
+  UNIQUE KEY uq_qr (id_utilisateur, id_partenaire)
 );
 
 CREATE TABLE session_pointage (
-  id_session INT AUTO_INCREMENT PRIMARY KEY,
-  id_qr INT NOT NULL,
+  id_session    INT AUTO_INCREMENT PRIMARY KEY,
+  id_qr         INT NOT NULL,
   id_partenaire INT NOT NULL,
-  action ENUM('ENTREE','PAUSE','SORTIE') NOT NULL,
-  horodatage DATETIME DEFAULT CURRENT_TIMESTAMP,
-  duree_visite INT DEFAULT NULL,
-  FOREIGN KEY (id_qr) REFERENCES qr_code(id_qr) ON DELETE CASCADE,
-  FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE
+  id_action     INT NOT NULL,
+  horodatage    DATETIME DEFAULT CURRENT_TIMESTAMP,
+  duree_visite  INT DEFAULT NULL,
+  FOREIGN KEY (id_qr)         REFERENCES qr_code(id_qr)             ON DELETE CASCADE,
+  FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire)  ON DELETE CASCADE,
+  FOREIGN KEY (id_action)     REFERENCES code_reference(id_ref)     ON DELETE RESTRICT
 );
 
-CREATE TABLE administrateur (
-  id_admin INT AUTO_INCREMENT PRIMARY KEY,
-  nom VARCHAR(100) NOT NULL,
-  email VARCHAR(150) UNIQUE NOT NULL,
-  mot_de_passe VARCHAR(255) NOT NULL
-);
-
-CREATE INDEX idx_qr_utilisateur ON qr_code (id_utilisateur);
-CREATE INDEX idx_qr_partenaire ON qr_code (id_partenaire);
-CREATE INDEX idx_session_horodatage ON session_pointage (horodatage);
-CREATE INDEX idx_session_partenaire ON session_pointage (id_partenaire);
-CREATE INDEX idx_abonnement_statut ON abonnement (statut, date_fin);
+-- ------------------------------------------------------------
+-- Index
+-- ------------------------------------------------------------
+CREATE INDEX idx_qr_utilisateur      ON qr_code (id_utilisateur);
+CREATE INDEX idx_qr_partenaire       ON qr_code (id_partenaire);
+CREATE INDEX idx_session_horodatage  ON session_pointage (horodatage);
+CREATE INDEX idx_session_partenaire  ON session_pointage (id_partenaire);
+CREATE INDEX idx_abonnement_statut   ON abonnement (id_statut_abonnement, date_fin);
+CREATE INDEX idx_inscription_statut  ON inscription (id_statut_inscription);
