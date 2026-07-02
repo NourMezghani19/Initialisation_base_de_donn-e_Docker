@@ -4,15 +4,15 @@ USE loyalty_platform;
 
 INSERT INTO code_reference (ref_domaine, ref_abrev, ref_valeur, ref_description, ordre_tri) VALUES
   ('GENRE','H','Homme','Genre masculin',1),
-  ('GENRE','F','Femme','Genre féminin',2),
+  ('GENRE','F','Femme','Genre feminin',2),
   ('STATUT_INSCRIPTION','ACTIF','Actif','Inscription active',1),
   ('STATUT_INSCRIPTION','INACTIF','Inactif','Inscription inactive',2),
   ('STATUT_ABONNEMENT','ACTIF','Actif','Abonnement actif',1),
-  ('STATUT_ABONNEMENT','EXPIRE','Expiré','Abonnement expiré',2),
+  ('STATUT_ABONNEMENT','EXPIRE','Expire','Abonnement expire',2),
   ('STATUT_ABONNEMENT','SUSPENDU','Suspendu','Abonnement suspendu',3),
   ('STATUT_QR','ACTIF','Actif','QR code actif',1),
   ('STATUT_QR','INACTIF','Inactif','QR code inactif',2),
-  ('ACTION_POINTAGE','ENTREE','Entrée','Entrée',1),
+  ('ACTION_POINTAGE','ENTREE','Entree','Entree',1),
   ('ACTION_POINTAGE','PAUSE','Pause','Pause',2),
   ('ACTION_POINTAGE','SORTIE','Sortie','Sortie',3);
 
@@ -21,7 +21,7 @@ INSERT INTO administrateur (nom, email, mot_de_passe) VALUES
 
 INSERT INTO partenaire (nom_etablissement, mot_de_passe, secteur_activite, adresse, email_contact) VALUES
   ('Mimers', SHA2('Partenaire@1!', 256), 'Salle de sport', 'route bouzayen', 'mimers@gmail.com'),
-  ('Pathe',  SHA2('Partenaire@2!', 256), 'Cinéma', 'mall of sousse', 'pathe@gmail.com');
+  ('Pathe',  SHA2('Partenaire@2!', 256), 'Cinema', 'mall of sousse', 'pathe@gmail.com');
 
 INSERT INTO utilisateur (nom, prenom, mot_de_passe, date_naissance, id_genre, email, telephone) VALUES
   ('Abdelkefi', 'Emna', SHA2('Utili@1!', 256), '1995-03-14',
@@ -55,7 +55,7 @@ INSERT INTO abonnement (id_utilisateur, id_partenaire, id_type_abonnement, date_
     70, 'Abonnement trimestriel Mimers'),
   (3, 1, 1, '2026-04-01', '2026-05-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
-    200, 'Abonnement mensuel expiré');
+    200, 'Abonnement mensuel expire');
 
 INSERT INTO qr_code (id_utilisateur, id_partenaire, code_chiffre, id_etat, date_expiration) VALUES
   (1, 1, 'QR_U1P1_ACTIF',
@@ -81,7 +81,7 @@ INSERT INTO session_pointage (id_qr, id_partenaire, id_action, horodatage, duree
 INSERT INTO abonnement (id_utilisateur, id_partenaire, id_type_abonnement, date_debut, date_fin, statut) VALUES
   (1, 1, 1, '2026-06-01', '2026-07-01', 'ACTIF'),
   (2, 1, 2, '2026-04-01', '2026-07-01', 'ACTIF'),
-  (3, 1, 1, '2026-04-01', '2026-05-01', 'EXPIRÉ');
+  (3, 1, 1, '2026-04-01', '2026-05-01', 'EXPIRE');
 
 INSERT INTO qr_code (id_utilisateur, id_partenaire, code_chiffre, etat, date_expiration) VALUES
   (1, 1, 'QR_U1P1_ACTIF',   'ACTIF',   '2026-07-01'),
