@@ -19,10 +19,10 @@ INSERT INTO code_reference (ref_domaine, ref_abrev, ref_valeur, ref_description,
 INSERT INTO administrateur (nom, email, mot_de_passe) VALUES
   ('Admin', 'admin@gmail.com', SHA2('Admin@2026!', 256));
 
-INSERT INTO partenaire (nom_etablissement, mot_de_passe, secteur_activite, adresse, email_contact) VALUES
-  ('Mimers', SHA2('Partenaire@1!', 256), 'Salle de sport', 'route bouzayen', 'mimers@gmail.com'),
-  ('Pathe',  SHA2('Partenaire@2!', 256), 'Cinema', 'mall of sousse', 'pathe@gmail.com');
-
+INSERT INTO partenaire (nom_etablissement, mot_de_passe, secteur_activite, adresse, email_contact, num_telephone, logo) VALUES
+  ('Mimers', SHA2('Partenaire@1!', 256), 'Salle de sport', 'route bouzayen', 'mimers@gmail.com', '22444446', 'mimers.png'),
+  ('Pathe',  SHA2('Partenaire@2!', 256), 'Cinema', 'mall of sousse', 'pathe@gmail.com', '22444445', 'pathe.png');
+ 
 INSERT INTO utilisateur (nom, prenom, mot_de_passe, date_naissance, id_genre, email, telephone) VALUES
   ('Abdelkefi', 'Emna', SHA2('Utili@1!', 256), '1995-03-14',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='GENRE' AND ref_abrev='F'),
@@ -76,26 +76,3 @@ INSERT INTO session_pointage (id_qr, id_partenaire, id_action, horodatage, duree
   (2, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='SORTIE'), '2026-05-10 10:00:00', 60),
   (3, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='ENTREE'), '2026-05-11 14:00:00', NULL),
   (3, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='SORTIE'), '2026-05-11 16:30:00', 150);
-
-
-INSERT INTO abonnement (id_utilisateur, id_partenaire, id_type_abonnement, date_debut, date_fin, statut) VALUES
-  (1, 1, 1, '2026-06-01', '2026-07-01', 'ACTIF'),
-  (2, 1, 2, '2026-04-01', '2026-07-01', 'ACTIF'),
-  (3, 1, 1, '2026-04-01', '2026-05-01', 'EXPIRE');
-
-INSERT INTO qr_code (id_utilisateur, id_partenaire, code_chiffre, etat, date_expiration) VALUES
-  (1, 1, 'QR_U1P1_ACTIF',   'ACTIF',   '2026-07-01'),
-  (2, 1, 'QR_U2P1_ACTIF',   'ACTIF',   '2026-07-01'),
-  (3, 2, 'QR_U3P2_INACTIF', 'INACTIF', '2026-05-01');
-
-INSERT INTO session_pointage (id_qr, id_partenaire, action, horodatage, duree_visite) VALUES
-  (1, 1, 'ENTREE', '2026-02-10 08:00:00', NULL),
-  (1, 1, 'PAUSE',  '2026-03-10 09:30:00', NULL),
-  (1, 1, 'SORTIE', '2026-05-10 10:45:00', 105),
-  (2, 1, 'ENTREE', '2026-05-10 09:00:00', NULL),
-  (2, 1, 'SORTIE', '2026-05-10 10:00:00', 60),
-  (3, 1, 'ENTREE', '2026-05-11 14:00:00', NULL),
-  (3, 1, 'SORTIE', '2026-05-11 16:30:00', 150);
-
-INSERT INTO administrateur (nom, email, mot_de_passe) VALUES
-  ('Admin', 'admin@gmail.com', SHA2('Admin@2026!', 256));
