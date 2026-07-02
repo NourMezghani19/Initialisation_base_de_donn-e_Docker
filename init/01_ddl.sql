@@ -34,7 +34,9 @@ CREATE TABLE partenaire (
   secteur_activite   VARCHAR(100),
   adresse            TEXT,
   email_contact      VARCHAR(150) UNIQUE NOT NULL,
-  date_creation      DATETIME DEFAULT CURRENT_TIMESTAMP
+  date_creation      DATETIME DEFAULT CURRENT_TIMESTAMP,
+  logo               VARCHAR(255),
+  num_telephone      VARCHAR(20)
 );
 
 CREATE TABLE utilisateur (
