@@ -77,5 +77,3 @@ INSERT INTO session_pointage (id_qr, id_partenaire, id_action, horodatage, duree
   (3, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='ENTREE'), '2026-05-11 14:00:00', NULL),
   (3, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='SORTIE'), '2026-05-11 16:30:00', 150);
 
-INSERT INTO administrateur (nom, email, mot_de_passe) VALUES
-  ('Admin', 'admin@gmail.com', SHA2('Admin@2026!', 256));
