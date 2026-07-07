@@ -81,7 +81,7 @@ INSERT INTO session_pointage (id_qr, id_partenaire, id_action, horodatage, duree
   (1, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='ENTREE'), '2026-02-10 08:00:00', NULL),
   (1, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='PAUSE'),  '2026-03-10 09:30:00', NULL),
   (1, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='SORTIE'), '2026-05-10 10:45:00', 105),
-  (2, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='ENTREE'), '2026-05-10 09:00:00', NULL),
-  (2, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='SORTIE'), '2026-05-10 10:00:00', 60),
+  (2, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='ENTREE'), '2026-07-01 09:00:00', NULL),
+  (2, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='SORTIE'), '2026-07-01 10:00:00', 60),
   (3, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='ENTREE'), '2026-05-11 14:00:00', NULL),
   (3, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='SORTIE'), '2026-05-11 16:30:00', 150);
