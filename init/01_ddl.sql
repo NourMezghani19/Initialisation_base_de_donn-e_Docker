@@ -99,25 +99,24 @@ CREATE TABLE qr_code (
   FOREIGN KEY (id_etat)        REFERENCES code_reference(id_ref)      ON DELETE RESTRICT,
   UNIQUE KEY uq_qr (id_utilisateur, id_partenaire)
 );
-
 CREATE TABLE session_pointage (
   id_session    INT AUTO_INCREMENT PRIMARY KEY,
   id_qr         INT NOT NULL,
   id_partenaire INT NOT NULL,
-  id_action     INT NOT NULL,
-  horodatage    DATETIME DEFAULT CURRENT_TIMESTAMP,
+  date_vi
+  heure_entree  TIME NOT NULL,
+  heure_sortie  TIME DEFAULT NULL,
   duree_visite  INT DEFAULT NULL,
-  FOREIGN KEY (id_qr)         REFERENCES qr_code(id_qr)             ON DELETE CASCADE,
-  FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire)  ON DELETE CASCADE,
-  FOREIGN KEY (id_action)     REFERENCES code_reference(id_ref)     ON DELETE RESTRICT
+  FOREIGN KEY (id_qr)         REFERENCES qr_code(id_qr) ON DELETE CASCADE,
+  FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE
 );
 
+CREATE INDEX idx_session_partenaire  ON session_pointage (id_partenaire);
 -- ------------------------------------------------------------
 -- Index
 -- ------------------------------------------------------------
 CREATE INDEX idx_qr_utilisateur      ON qr_code (id_utilisateur);
 CREATE INDEX idx_qr_partenaire       ON qr_code (id_partenaire);
-CREATE INDEX idx_session_horodatage  ON session_pointage (horodatage);
-CREATE INDEX idx_session_partenaire  ON session_pointage (id_partenaire);
+
 CREATE INDEX idx_abonnement_statut   ON abonnement (id_statut_abonnement, date_fin);
 CREATE INDEX idx_inscription_statut  ON inscription (id_statut_inscription);
