@@ -78,7 +78,7 @@ INSERT INTO qr_code (id_utilisateur, id_partenaire, code_chiffre, id_etat, date_
     NULL);
     
 
-INSERT INTO session_pointage (id_qr, id_partenaire, heure_entree, heure_sortie, duree_visite) VALUES
-  (1, 1,  '08:00:00', '10:30:00', 150),
-  (2, 1,  '09:00:00', '10:00:00', 60),
-  (3, 1,  '14:00:00', '16:30:00', 150);
+INSERT INTO session_pointage (id_qr, id_partenaire, date_visite, heure_entree, heure_sortie) VALUES
+  (1, 1, '2026-07-08', '08:00:00', '10:30:00'),
+  (2, 1, '2026-07-08', '09:00:00', '10:00:00'),
+  (3, 1, '2026-07-08', '14:00:00', '16:30:00');

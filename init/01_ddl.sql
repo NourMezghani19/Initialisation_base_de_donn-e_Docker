@@ -103,10 +103,9 @@ CREATE TABLE session_pointage (
   id_session    INT AUTO_INCREMENT PRIMARY KEY,
   id_qr         INT NOT NULL,
   id_partenaire INT NOT NULL,
-  date_vi
+  date_visite   DATE NOT NULL,        
   heure_entree  TIME NOT NULL,
   heure_sortie  TIME DEFAULT NULL,
-  duree_visite  INT DEFAULT NULL,
   FOREIGN KEY (id_qr)         REFERENCES qr_code(id_qr) ON DELETE CASCADE,
   FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE
 );
