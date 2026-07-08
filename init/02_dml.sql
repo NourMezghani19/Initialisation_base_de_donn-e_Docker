@@ -2,27 +2,33 @@ USE loyalty_platform;
 
 
 
+
+
+
 INSERT INTO code_reference (ref_domaine, ref_abrev, ref_valeur, ref_description, ordre_tri) VALUES
   ('GENRE','H','Homme','Genre masculin',1),
-  ('GENRE','F','Femme','Genre féminin',2),
+  ('GENRE','F','Femme','Genre feminin',2),
   ('STATUT_INSCRIPTION','ACTIF','Actif','Inscription active',1),
   ('STATUT_INSCRIPTION','INACTIF','Inactif','Inscription inactive',2),
   ('STATUT_ABONNEMENT','ACTIF','Actif','Abonnement actif',1),
-  ('STATUT_ABONNEMENT','EXPIRE','Expiré','Abonnement expiré',2),
+  ('STATUT_ABONNEMENT','EXPIRE','Expire','Abonnement expire',2),
   ('STATUT_ABONNEMENT','SUSPENDU','Suspendu','Abonnement suspendu',3),
   ('STATUT_QR','ACTIF','Actif','QR code actif',1),
   ('STATUT_QR','INACTIF','Inactif','QR code inactif',2),
-  ('ACTION_POINTAGE','ENTREE','Entrée','Entrée',1),
+  ('ACTION_POINTAGE','ENTREE','Entree','Entree',1),
   ('ACTION_POINTAGE','PAUSE','Pause','Pause',2),
-  ('ACTION_POINTAGE','SORTIE','Sortie','Sortie',3);
+  ('ACTION_POINTAGE','SORTIE','Sortie','Sortie',3),
+  ('STATUT_AVIS','PUBLIE','Publie','Avis visible sur le site',1),
+  ('STATUT_AVIS','MASQUE','Masque','Avis cache/en attente de moderation',2),
+  ('STATUT_AVIS','EN_ATTENTE','En attente','Avis en attente de moderation',3),
+  ('STATUT_AVIS','REFUSE','Refuse','Avis refuse par un administrateur',4);
 
-INSERT INTO administrateur (nom, email, mot_de_passe) VALUES
-  ('Admin', 'admin@gmail.com', SHA2('Admin@2026!', 256));
 
-INSERT INTO partenaire (nom_etablissement, mot_de_passe, secteur_activite, adresse, email_contact) VALUES
-  ('Mimers', SHA2('Partenaire@1!', 256), 'Salle de sport', 'route bouzayen', 'mimers@gmail.com'),
-  ('Pathe',  SHA2('Partenaire@2!', 256), 'Cinéma', 'mall of sousse', 'pathe@gmail.com');
 
+INSERT INTO partenaire (nom_etablissement, mot_de_passe, secteur_activite, adresse, email_contact, num_telephone, logo) VALUES
+  ('Mimers', SHA2('Partenaire@1!', 256), 'Salle de sport', 'route bouzayen', 'mimers@gmail.com', '22444446', 'mimers.png'),
+  ('Pathe',  SHA2('Partenaire@2!', 256), 'Cinema', 'mall of sousse', 'pathe@gmail.com', '22444445', 'pathe.png');
+ 
 INSERT INTO utilisateur (nom, prenom, mot_de_passe, date_naissance, id_genre, email, telephone) VALUES
   ('Abdelkefi', 'Emna', SHA2('Utili@1!', 256), '1995-03-14',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='GENRE' AND ref_abrev='F'),
@@ -37,14 +43,17 @@ INSERT INTO utilisateur (nom, prenom, mot_de_passe, date_naissance, id_genre, em
     (SELECT id_ref FROM code_reference WHERE ref_domaine='GENRE' AND ref_abrev='H'),
     'mohamed@mail.tn', '22444444');
 
+
 INSERT INTO inscription (id_utilisateur, id_partenaire, id_statut_inscription) VALUES
   (1, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='ACTIF')),
   (2, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='ACTIF')),
   (3, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='ACTIF'));
 
+
 INSERT INTO type_abonnement (id_partenaire, nom) VALUES
   (1, 'Mensuel'),
   (1, 'Trimestriel');
+
 
 INSERT INTO abonnement (id_utilisateur, id_partenaire, id_type_abonnement, date_debut, date_fin, id_statut_abonnement, prix, description) VALUES
   (1, 1, 1, '2026-06-01', '2026-07-01',
@@ -55,7 +64,8 @@ INSERT INTO abonnement (id_utilisateur, id_partenaire, id_type_abonnement, date_
     70, 'Abonnement trimestriel Mimers'),
   (3, 1, 1, '2026-04-01', '2026-05-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
-    200, 'Abonnement mensuel expiré');
+    200, 'Abonnement mensuel expire');
+
 
 INSERT INTO qr_code (id_utilisateur, id_partenaire, code_chiffre, id_etat, date_expiration) VALUES
   (1, 1, 'QR_U1P1_ACTIF',
@@ -68,6 +78,7 @@ INSERT INTO qr_code (id_utilisateur, id_partenaire, code_chiffre, id_etat, date_
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_QR' AND ref_abrev='INACTIF'),
     '2026-05-01');
 
+
 INSERT INTO session_pointage (id_qr, id_partenaire, id_action, horodatage, duree_visite) VALUES
   (1, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='ENTREE'), '2026-02-10 08:00:00', NULL),
   (1, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='PAUSE'),  '2026-03-10 09:30:00', NULL),
@@ -78,24 +89,25 @@ INSERT INTO session_pointage (id_qr, id_partenaire, id_action, horodatage, duree
   (3, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='ACTION_POINTAGE' AND ref_abrev='SORTIE'), '2026-05-11 16:30:00', 150);
 
 
-INSERT INTO abonnement (id_utilisateur, id_partenaire, id_type_abonnement, date_debut, date_fin, statut) VALUES
-  (1, 1, 1, '2026-06-01', '2026-07-01', 'ACTIF'),
-  (2, 1, 2, '2026-04-01', '2026-07-01', 'ACTIF'),
-  (3, 1, 1, '2026-04-01', '2026-05-01', 'EXPIRÉ');
 
-INSERT INTO qr_code (id_utilisateur, id_partenaire, code_chiffre, etat, date_expiration) VALUES
-  (1, 1, 'QR_U1P1_ACTIF',   'ACTIF',   '2026-07-01'),
-  (2, 1, 'QR_U2P1_ACTIF',   'ACTIF',   '2026-07-01'),
-  (3, 2, 'QR_U3P2_INACTIF', 'INACTIF', '2026-05-01');
 
-INSERT INTO session_pointage (id_qr, id_partenaire, action, horodatage, duree_visite) VALUES
-  (1, 1, 'ENTREE', '2026-02-10 08:00:00', NULL),
-  (1, 1, 'PAUSE',  '2026-03-10 09:30:00', NULL),
-  (1, 1, 'SORTIE', '2026-05-10 10:45:00', 105),
-  (2, 1, 'ENTREE', '2026-05-10 09:00:00', NULL),
-  (2, 1, 'SORTIE', '2026-05-10 10:00:00', 60),
-  (3, 1, 'ENTREE', '2026-05-11 14:00:00', NULL),
-  (3, 1, 'SORTIE', '2026-05-11 16:30:00', 150);
+
+
 
 INSERT INTO administrateur (nom, email, mot_de_passe) VALUES
   ('Admin', 'admin@gmail.com', SHA2('Admin@2026!', 256));
+
+
+INSERT INTO avis (id_partenaire, note, commentaire, id_statut_avis) VALUES
+  (1, 5, 'Une application intuitive et rapide, exactement ce dont j''avais besoin.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 5, 'Rien à redire, tout fonctionne parfaitement du premier coup.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 5, 'Simplifie vraiment mes journees, je recommande sans hesiter.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 4, 'Une experience agreable et des fonctionnalites bien pensees.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 5, 'Le suivi est clair et l''interface est tres agreable a utiliser.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 5, 'Un support reactif et une application fiable au quotidien.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE'));
