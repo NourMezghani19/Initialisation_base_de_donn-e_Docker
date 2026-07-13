@@ -1,7 +1,4 @@
 USE loyalty_platform;
-
-
-
 INSERT INTO code_reference (ref_domaine, ref_abrev, ref_valeur, ref_description, ordre_tri) VALUES
   ('GENRE','H','Homme','Genre masculin',1),
   ('GENRE','F','Femme','Genre feminin',2),
@@ -14,10 +11,12 @@ INSERT INTO code_reference (ref_domaine, ref_abrev, ref_valeur, ref_description,
   ('STATUT_QR','INACTIF','Inactif','QR code inactif',2),
   ('ACTION_POINTAGE','ENTREE','Entree','Entree',1),
   ('ACTION_POINTAGE','PAUSE','Pause','Pause',2),
-  ('ACTION_POINTAGE','SORTIE','Sortie','Sortie',3);
+  ('ACTION_POINTAGE','SORTIE','Sortie','Sortie',3),
+  ('STATUT_AVIS','PUBLIE','Publie','Avis visible sur le site',1),
+  ('STATUT_AVIS','MASQUE','Masque','Avis cache/en attente de moderation',2),
+  ('STATUT_AVIS','EN_ATTENTE','En attente','Avis en attente de moderation',3),
+  ('STATUT_AVIS','REFUSE','Refuse','Avis refuse par un administrateur',4);
 
-INSERT INTO administrateur (nom, email, mot_de_passe) VALUES
-  ('Admin', 'admin@gmail.com', SHA2('Admin@2026!', 256));
 
 INSERT INTO partenaire (nom_etablissement, mot_de_passe, secteur_activite, adresse, email_contact, num_telephone, logo) VALUES
   ('Mimers', SHA2('Partenaire@1!', 256), 'Salle de sport', 'route bouzayen', 'mimers@gmail.com', '22444446', 'mimers.png'),
@@ -37,14 +36,17 @@ INSERT INTO utilisateur (nom, prenom, mot_de_passe, date_naissance, id_genre, em
     (SELECT id_ref FROM code_reference WHERE ref_domaine='GENRE' AND ref_abrev='H'),
     'mohamed@mail.tn', '22444444');
 
+
 INSERT INTO inscription (id_utilisateur, id_partenaire, id_statut_inscription) VALUES
   (1, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='ACTIF')),
   (2, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='ACTIF')),
   (3, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='ACTIF'));
 
+
 INSERT INTO type_abonnement (id_partenaire, nom) VALUES
   (1, 'Mensuel'),
   (1, 'Trimestriel');
+
 
 INSERT INTO abonnement (id_utilisateur, id_partenaire, id_type_abonnement, date_debut, date_fin, id_statut_abonnement, prix, description) VALUES
   (1, 1, 1, '2026-06-15', '2026-08-15',
@@ -82,3 +84,21 @@ INSERT INTO session_pointage (id_qr, id_partenaire, date_visite, heure_entree, h
   (1, 1, '2026-07-08', '08:00:00', '10:30:00'),
   (2, 1, '2026-07-08', '09:00:00', '10:00:00'),
   (3, 1, '2026-07-08', '14:00:00', '16:30:00');
+
+INSERT INTO administrateur (nom, email, mot_de_passe) VALUES
+  ('Admin', 'admin@gmail.com', SHA2('Admin@2026!', 256));
+
+
+INSERT INTO avis (id_partenaire, note, commentaire, id_statut_avis) VALUES
+  (1, 5, 'Une application intuitive et rapide, exactement ce dont j''avais besoin.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 5, 'Rien à redire, tout fonctionne parfaitement du premier coup.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 5, 'Simplifie vraiment mes journees, je recommande sans hesiter.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 4, 'Une experience agreable et des fonctionnalites bien pensees.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 5, 'Le suivi est clair et l''interface est tres agreable a utiliser.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE')),
+  (1, 5, 'Un support reactif et une application fiable au quotidien.',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_AVIS' AND ref_abrev='PUBLIE'));

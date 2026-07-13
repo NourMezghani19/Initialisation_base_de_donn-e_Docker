@@ -4,8 +4,10 @@
 -- - ajoute la table inscription (manquante)
 -- ============================================================
 
+
 CREATE DATABASE IF NOT EXISTS loyalty_platform;
 USE loyalty_platform;
+
 
 -- ------------------------------------------------------------
 -- Table de référence générique (remplace tous les ENUM)
@@ -20,12 +22,14 @@ CREATE TABLE code_reference (
   UNIQUE KEY uq_code_reference (ref_domaine, ref_abrev)
 );
 
+
 CREATE TABLE administrateur (
   id_admin      INT AUTO_INCREMENT PRIMARY KEY,
   nom           VARCHAR(100) NOT NULL,
   email         VARCHAR(150) UNIQUE NOT NULL,
   mot_de_passe  VARCHAR(255) NOT NULL
 );
+
 
 CREATE TABLE partenaire (
   id_partenaire      INT AUTO_INCREMENT PRIMARY KEY,
@@ -38,6 +42,7 @@ CREATE TABLE partenaire (
   logo               VARCHAR(255),
   num_telephone      VARCHAR(20)
 );
+
 
 CREATE TABLE utilisateur (
   id_utilisateur   INT AUTO_INCREMENT PRIMARY KEY,
@@ -52,6 +57,7 @@ CREATE TABLE utilisateur (
   FOREIGN KEY (id_genre) REFERENCES code_reference(id_ref) ON DELETE SET NULL
 );
 
+
 CREATE TABLE inscription (
   id_inscription        INT AUTO_INCREMENT PRIMARY KEY,
   id_utilisateur        INT NOT NULL,
@@ -63,12 +69,14 @@ CREATE TABLE inscription (
   FOREIGN KEY (id_statut_inscription) REFERENCES code_reference(id_ref) ON DELETE RESTRICT
 );
 
+
 CREATE TABLE type_abonnement (
   id_type_abonnement INT AUTO_INCREMENT PRIMARY KEY,
   nom                VARCHAR(100) NOT NULL,
   id_partenaire      INT NOT NULL,
   FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE
 );
+
 
 CREATE TABLE abonnement (
   id_abonnement        INT AUTO_INCREMENT PRIMARY KEY,
@@ -85,6 +93,7 @@ CREATE TABLE abonnement (
   FOREIGN KEY (id_type_abonnement) REFERENCES type_abonnement(id_type_abonnement) ON DELETE CASCADE,
   FOREIGN KEY (id_statut_abonnement) REFERENCES code_reference(id_ref)            ON DELETE RESTRICT
 );
+
 
 CREATE TABLE qr_code (
   id_qr            INT AUTO_INCREMENT PRIMARY KEY,
@@ -109,6 +118,17 @@ CREATE TABLE session_pointage (
   FOREIGN KEY (id_qr)         REFERENCES qr_code(id_qr) ON DELETE CASCADE,
   FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE
 );
+CREATE TABLE avis (
+  id_avis         INT AUTO_INCREMENT PRIMARY KEY,
+  id_partenaire   INT NOT NULL,
+  note            TINYINT NOT NULL,
+  commentaire     TEXT NOT NULL,
+  id_statut_avis  INT NOT NULL,
+  date_avis       DATETIME DEFAULT CURRENT_TIMESTAMP,
+  CHECK (note BETWEEN 1 AND 5),
+  FOREIGN KEY (id_partenaire)  REFERENCES partenaire(id_partenaire)   ON DELETE CASCADE,
+  FOREIGN KEY (id_statut_avis) REFERENCES code_reference(id_ref)      ON DELETE RESTRICT
+);
 
 CREATE INDEX idx_session_partenaire  ON session_pointage (id_partenaire);
 -- ------------------------------------------------------------
@@ -119,3 +139,6 @@ CREATE INDEX idx_qr_partenaire       ON qr_code (id_partenaire);
 
 CREATE INDEX idx_abonnement_statut   ON abonnement (id_statut_abonnement, date_fin);
 CREATE INDEX idx_inscription_statut  ON inscription (id_statut_inscription);
+CREATE INDEX idx_avis_statut       ON avis (id_statut_avis);
+CREATE INDEX idx_avis_partenaire  ON avis (id_partenaire);
+
