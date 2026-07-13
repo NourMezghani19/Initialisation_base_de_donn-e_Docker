@@ -80,7 +80,6 @@ CREATE TABLE type_abonnement (
 
 CREATE TABLE abonnement (
   id_abonnement        INT AUTO_INCREMENT PRIMARY KEY,
-  id_utilisateur       INT NOT NULL,
   id_partenaire        INT NOT NULL,
   id_type_abonnement   INT NOT NULL,
   date_debut           DATE NOT NULL,
@@ -88,7 +87,6 @@ CREATE TABLE abonnement (
   id_statut_abonnement INT NOT NULL,
   prix                 FLOAT,
   description          VARCHAR(255),
-  FOREIGN KEY (id_utilisateur)     REFERENCES utilisateur(id_utilisateur)         ON DELETE CASCADE,
   FOREIGN KEY (id_partenaire)      REFERENCES partenaire(id_partenaire)           ON DELETE CASCADE,
   FOREIGN KEY (id_type_abonnement) REFERENCES type_abonnement(id_type_abonnement) ON DELETE CASCADE,
   FOREIGN KEY (id_statut_abonnement) REFERENCES code_reference(id_ref)            ON DELETE RESTRICT

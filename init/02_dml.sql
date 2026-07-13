@@ -47,18 +47,17 @@ INSERT INTO type_abonnement (id_partenaire, nom) VALUES
   (1, 'Mensuel'),
   (1, 'Trimestriel');
 
-
-INSERT INTO abonnement (id_utilisateur, id_partenaire, id_type_abonnement, date_debut, date_fin, id_statut_abonnement, prix, description) VALUES
-  (1, 1, 1, '2026-06-15', '2026-08-15',
+INSERT INTO abonnement (id_partenaire, id_type_abonnement, date_debut, date_fin, id_statut_abonnement, prix, description) VALUES
+  (1, 1, '2026-06-15', '2026-08-15',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
     170, 'Abonnement mensuel Mimers'),
-  (2, 1, 2, '2026-06-01', '2026-09-01',
+  (1, 2, '2026-06-01', '2026-09-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
     70, 'Abonnement trimestriel Mimers'),
-  (3, 1, 1, '2026-04-01', '2026-05-01',
+  (1, 1, '2026-04-01', '2026-05-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
     200, 'Abonnement mensuel expire'),
-  (4, 1, 2, '2026-06-01', '2026-09-01',
+  (1, 2, '2026-06-01', '2026-09-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='SUSPENDU'),
     70, 'Abonnement trimestriel suspendu');
 
