@@ -52,7 +52,7 @@ CREATE TABLE utilisateur (
   date_naissance   DATE,
   id_genre         INT,
   email            VARCHAR(150) UNIQUE NOT NULL,
-  telephone        VARCHAR(20),
+  telephone        VARCHAR(20) UNIQUE NOT NULL,
   date_inscription DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (id_genre) REFERENCES code_reference(id_ref) ON DELETE SET NULL
 );
