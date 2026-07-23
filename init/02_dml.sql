@@ -50,16 +50,21 @@ INSERT INTO type_abonnement (id_partenaire, nom) VALUES
   (2, 'Trimestriel');  
 
 INSERT INTO abonnement (id_partenaire, id_type_abonnement, date_debut, date_fin, id_statut_abonnement, prix, description) VALUES
-
-  (1, 1, '2026-07-01', '2026-08-01',
+  (1, 2, '2026-07-01', '2026-10-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
-    70, 'Abonnement mensuel Mimers - juillet 2026'),
-  (1, 1, '2026-05-01', '2026-06-01',
+    170, 'Abonnement trimestriel Mimers - juillet 2026'),
+  (1, 1, '2026-07-15', '2026-08-15',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
+    75, 'Abonnement mensuel Mimers - offre speciale juillet'),
+  (1, 1, '2026-03-01', '2026-04-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
-    70, 'Abonnement mensuel Mimers - mai 2026 (expire)'),
-  (1, 2, '2026-02-01', '2026-05-01',
+    70, 'Abonnement mensuel Mimers - mars 2026 (expire)'),
+  (1, 2, '2025-10-01', '2026-01-01',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
+    170, 'Abonnement trimestriel Mimers - fin 2025 (expire)'),
+  (1, 1, '2026-06-01', '2026-07-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='SUSPENDU'),
-    170, 'Abonnement trimestriel Mimers - suspendu'),
+    70, 'Abonnement mensuel Mimers - suspendu temporairement'),
   (2, 3, '2026-07-01', '2026-08-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
     50, 'Abonnement mensuel Pathe - juillet 2026'),
