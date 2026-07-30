@@ -36,7 +36,7 @@ CREATE TABLE partenaire (
   email_contact      VARCHAR(150) UNIQUE NOT NULL,
   date_creation      DATETIME DEFAULT CURRENT_TIMESTAMP,
   logo               VARCHAR(255),
-  num_telephone      VARCHAR(20)
+  num_telephone      VARCHAR(20) UNIQUE NOT NULL
 );
 
 CREATE TABLE utilisateur (
@@ -47,11 +47,18 @@ CREATE TABLE utilisateur (
   date_naissance   DATE,
   id_genre         INT,
   email            VARCHAR(150) UNIQUE NOT NULL,
-  telephone        VARCHAR(20),
+  telephone          VARCHAR(20) UNIQUE NOT NULL,
   date_inscription DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (id_genre) REFERENCES code_reference(id_ref) ON DELETE SET NULL
 );
-
+CREATE TABLE code_reinitialisation (
+  id                INT AUTO_INCREMENT PRIMARY KEY,
+  email             VARCHAR(150) NOT NULL,
+  code              VARCHAR(6)   NOT NULL,
+  date_creation     DATETIME     NOT NULL,
+  date_expiration   DATETIME     NOT NULL,
+  utilise           BOOLEAN      NOT NULL DEFAULT FALSE
+);
 -- ------------------------------------------------------------
 -- type_abonnement et abonnement AVANT inscription (dépendance)
 -- ------------------------------------------------------------
@@ -71,6 +78,7 @@ CREATE TABLE abonnement (
   id_statut_abonnement INT NOT NULL,
   prix                 FLOAT,
   description          VARCHAR(255),
+  est_modele           BOOLEAN NOT NULL DEFAULT TRUE,   -- ✅ virgule
   FOREIGN KEY (id_partenaire)      REFERENCES partenaire(id_partenaire)           ON DELETE CASCADE,
   FOREIGN KEY (id_type_abonnement) REFERENCES type_abonnement(id_type_abonnement) ON DELETE CASCADE,
   FOREIGN KEY (id_statut_abonnement) REFERENCES code_reference(id_ref)            ON DELETE RESTRICT
@@ -135,6 +143,7 @@ CREATE TABLE avis (
 CREATE INDEX idx_session_partenaire  ON session_pointage (id_partenaire);
 CREATE INDEX idx_qr_utilisateur      ON qr_code (id_utilisateur);
 CREATE INDEX idx_qr_partenaire       ON qr_code (id_partenaire);
+CREATE INDEX idx_code_reinit_email   ON code_reinitialisation (email, utilise);
 CREATE INDEX idx_abonnement_statut   ON abonnement (id_statut_abonnement, date_fin);
 CREATE INDEX idx_inscription_statut  ON inscription (id_statut_inscription);
 CREATE INDEX idx_avis_statut         ON avis (id_statut_avis);
