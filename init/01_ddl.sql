@@ -51,6 +51,7 @@ CREATE TABLE utilisateur (
   date_inscription DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (id_genre) REFERENCES code_reference(id_ref) ON DELETE SET NULL
 );
+
 CREATE TABLE code_reinitialisation (
   id                INT AUTO_INCREMENT PRIMARY KEY,
   email             VARCHAR(150) NOT NULL,
