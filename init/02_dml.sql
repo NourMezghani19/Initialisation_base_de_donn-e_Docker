@@ -7,6 +7,7 @@ INSERT INTO code_reference (ref_domaine, ref_abrev, ref_valeur, ref_description,
   ('STATUT_INSCRIPTION','INACTIF','Inactif','Inscription inactive',2),
   ('STATUT_ABONNEMENT','ACTIF','Actif','Abonnement actif',1),
   ('STATUT_ABONNEMENT','EXPIRE','Expire','Abonnement expire',2),
+  ('STATUT_ABONNEMENT','SUSPENDU','Suspendu','Abonnement suspendu temporairement',3),
   ('STATUT_ABONNEMENT', 'EN_ATTENTE', 'En attente', 'Abonnement en attente d''acceptation par l''utilisateur', 4),
   ('STATUT_ABONNEMENT', 'REFUSE',     'Refuse',      'Demande d''abonnement refusee par l''utilisateur',       5),
   ('STATUT_QR','ACTIF','Actif','QR code actif',1),
@@ -45,20 +46,30 @@ INSERT INTO type_abonnement (id_partenaire, nom) VALUES
   (2, 'Trimestriel');  
 
 INSERT INTO abonnement (id_partenaire, id_type_abonnement, date_debut, date_fin, id_statut_abonnement, prix, description) VALUES
-  (1, 1, '2026-06-15', '2026-07-15',
-    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
-    170, 'Abonnement mensuel Mimers'),
-  (1, 2, '2026-06-01', '2026-09-01',
+  (1, 2, '2026-07-01', '2026-10-01',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
-    70, 'Abonnement trimestriel Mimers'),
-  (1, 2, '2026-01-01', '2026-02-01',
-    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
-    200, 'Abonnement mensuel expire'),
-  (1, 1, '2026-06-24', '2026-07-24',
+    170, 'Abonnement trimestriel Mimers - juillet 2026'),
+  (1, 1, '2026-07-15', '2026-08-15',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
-    70, 'Abonnement trimestriel Mimers');
+    75, 'Abonnement mensuel Mimers - offre speciale juillet'),
+  (1, 1, '2026-03-01', '2026-04-01',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
+    70, 'Abonnement mensuel Mimers - mars 2026 (expire)'),
+  (1, 2, '2025-10-01', '2026-01-01',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
+    170, 'Abonnement trimestriel Mimers - fin 2025 (expire)'),
+  (1, 1, '2026-06-01', '2026-07-01',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='SUSPENDU'),
+    70, 'Abonnement mensuel Mimers - suspendu temporairement'),
+  (2, 3, '2026-07-01', '2026-08-01',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
+    50, 'Abonnement mensuel Pathe - juillet 2026'),
+  (2, 4, '2026-01-01', '2026-04-01',
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='EXPIRE'),
+    130, 'Abonnement trimestriel Pathe - expire');
 
 -- ↓ inscription maintenant après abonnement
+-- id_abonnement 1 et 2 correspondent toujours au partenaire 1 (Mimers) dans la nouvelle liste
 INSERT INTO inscription (id_utilisateur, id_partenaire, id_abonnement, id_statut_inscription) VALUES
   (1, 1, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='INACTIF')),
   (2, 1, 2, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='ACTIF'));
@@ -80,10 +91,11 @@ INSERT INTO qr_code (id_utilisateur, id_partenaire, code_chiffre, id_etat, date_
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_QR' AND ref_abrev='ACTIF'),
     NULL);
 
+-- Corrige : id_qr 3 (QR_U3P2_EXPIRE) appartient au partenaire 2 (Pathe), pas au partenaire 1
 INSERT INTO session_pointage (id_qr, id_partenaire, date_visite, heure_entree, heure_sortie) VALUES
   (1, 1, '2026-07-08', '08:00:00', '10:30:00'),
   (2, 1, '2026-07-08', '09:00:00', '10:00:00'),
-  (3, 1, '2026-07-08', '14:00:00', '16:30:00');
+  (3, 2, '2026-07-08', '14:00:00', '16:30:00');
 
 INSERT INTO administrateur (nom, email, mot_de_passe) VALUES
   ('Admin', 'admin@gmail.com', SHA2('Admin@2026!', 256));

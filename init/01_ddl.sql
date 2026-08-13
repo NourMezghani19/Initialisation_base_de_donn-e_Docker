@@ -79,10 +79,12 @@ CREATE TABLE abonnement (
   id_statut_abonnement INT NOT NULL,
   prix                 FLOAT,
   description          VARCHAR(255),
-  est_modele           BOOLEAN NOT NULL DEFAULT TRUE,   -- ✅ virgule
-  FOREIGN KEY (id_partenaire)      REFERENCES partenaire(id_partenaire)           ON DELETE CASCADE,
-  FOREIGN KEY (id_type_abonnement) REFERENCES type_abonnement(id_type_abonnement) ON DELETE CASCADE,
-  FOREIGN KEY (id_statut_abonnement) REFERENCES code_reference(id_ref)            ON DELETE RESTRICT
+  est_modele           BOOLEAN NOT NULL DEFAULT TRUE,
+  id_abonnement_modele INT NULL,
+  FOREIGN KEY (id_partenaire)        REFERENCES partenaire(id_partenaire)           ON DELETE CASCADE,
+  FOREIGN KEY (id_type_abonnement)   REFERENCES type_abonnement(id_type_abonnement) ON DELETE CASCADE,
+  FOREIGN KEY (id_statut_abonnement) REFERENCES code_reference(id_ref)              ON DELETE RESTRICT,
+  FOREIGN KEY (id_abonnement_modele) REFERENCES abonnement(id_abonnement)           ON DELETE SET NULL
 );
 
 -- ------------------------------------------------------------
