@@ -39,10 +39,8 @@ INSERT INTO utilisateur (nom, prenom, mot_de_passe, date_naissance, id_genre, em
 
 -- ↓ type_abonnement et abonnement AVANT inscription (elle en dépend)
 INSERT INTO type_abonnement (id_partenaire, nom) VALUES
-  (1, 'Mensuel'),      
-  (1, 'Trimestriel'),  
-  (2, 'Mensuel'),     
-  (2, 'Trimestriel');  
+  (1, 'Mensuel'),
+  (1, 'Trimestriel');
 
 INSERT INTO abonnement (id_partenaire, id_type_abonnement, date_debut, date_fin, id_statut_abonnement, prix, description) VALUES
   (1, 1, '2026-06-15', '2026-07-15',
