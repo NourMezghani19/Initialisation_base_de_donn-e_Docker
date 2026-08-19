@@ -80,6 +80,8 @@ CREATE TABLE type_abonnement (
   id_type_abonnement INT AUTO_INCREMENT PRIMARY KEY,
   nom                VARCHAR(100) NOT NULL,
   id_partenaire      INT NOT NULL,
+  duree_jours        INT NULL,
+  nb_fois INT NULL,
   FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE
 );
 
@@ -97,7 +99,7 @@ CREATE TABLE abonnement (
   date_fin             DATE NULL,
   heure_debut          TIME NULL,
   heure_fin            TIME NULL,
-  id_statut_abonnement INT NOT NULL,
+  id_statut_abonnement INT NULL,
   prix                 FLOAT,
   description          VARCHAR(255),
   nb_utilisations_max  INT NULL,

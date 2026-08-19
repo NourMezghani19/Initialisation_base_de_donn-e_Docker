@@ -158,11 +158,11 @@ INSERT INTO utilisateur (nom, prenom, mot_de_passe, date_naissance, id_genre, em
 -- type_abonnement : Mimers (accès continu, formules d'abonnement salle)
 -- + Pathé (billet unique, catégories de séance cinéma)
 -- ------------------------------------------------------------
-INSERT INTO type_abonnement (id_partenaire, nom) VALUES
-  (1, 'Mensuel'),
-  (1, 'Trimestriel'),
-  (2, 'Seance standard'),
-  (2, 'Seance VIP');
+INSERT INTO type_abonnement (id_partenaire, nom , duree_jours, nb_fois) VALUES
+  (1, 'Mensuel', 30, NULL),
+  (1, 'Trimestriel', 90, NULL),
+  (2, 'Seance standard', 1, NULL),
+  (2, 'Seance VIP', 1, NULL);
 
 -- ------------------------------------------------------------
 -- abonnement
@@ -174,18 +174,10 @@ INSERT INTO abonnement
    id_statut_abonnement, prix, description, nb_utilisations_max)
 VALUES
   -- Mimers : accès continu, aucune date/heure/titre
-  (1, 1, NULL, NULL, NULL, NULL, NULL,
-    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
-    170, 'Abonnement mensuel Mimers', NULL),
-  (1, 2, NULL, NULL, NULL, NULL, NULL,
-    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
-    70, 'Abonnement trimestriel Mimers', NULL),
-  (1, 2, NULL, NULL, NULL, NULL, NULL,
-    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
-    200, 'Abonnement mensuel actif', NULL),
-  (1, 1, NULL, NULL, NULL, NULL, NULL,
-    (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_ABONNEMENT' AND ref_abrev='ACTIF'),
-    70, 'Abonnement trimestriel Mimers', NULL),
+  (1, 1, NULL, NULL, NULL, NULL, NULL, NULL, 170, 'Abonnement mensuel Mimers', NULL),
+  (1, 2, NULL, NULL, NULL, NULL, NULL, NULL, 70, 'Abonnement trimestriel Mimers', NULL),
+  (1, 2, NULL, NULL, NULL, NULL, NULL, NULL, 200, 'Abonnement mensuel actif', NULL),
+  (1, 1, NULL, NULL, NULL, NULL, NULL, NULL, 70, 'Abonnement trimestriel Mimers', NULL),
 
   -- Pathé : billet unique, titre du film + créneau de la séance
   (2, 3, 'Dune : Deuxieme Partie', '2026-07-20', '2026-07-20', '18:30:00', '21:00:00',
