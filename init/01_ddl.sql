@@ -133,6 +133,10 @@ CREATE TABLE qr_code (
   id_etat          INT NOT NULL,
   date_generation  DATETIME DEFAULT CURRENT_TIMESTAMP,
   date_expiration  DATETIME,
+  id_inscription INT NULL,
+  CONSTRAINT fk_qrcode_inscription
+    FOREIGN KEY (id_inscription) REFERENCES inscription(id_inscription)
+    ON DELETE SET NULL,
   FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id_utilisateur) ON DELETE CASCADE,
   FOREIGN KEY (id_partenaire)  REFERENCES partenaire(id_partenaire)   ON DELETE CASCADE,
   FOREIGN KEY (id_etat)        REFERENCES code_reference(id_ref)      ON DELETE RESTRICT,

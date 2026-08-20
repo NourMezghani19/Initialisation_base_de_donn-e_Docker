@@ -195,20 +195,20 @@ INSERT INTO inscription (id_utilisateur, id_partenaire, id_abonnement, id_statut
   (1, 1, 1, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='INACTIF')),
   (2, 1, 2, (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_INSCRIPTION' AND ref_abrev='ACTIF'));
 
-INSERT INTO qr_code (id_utilisateur, id_partenaire, code_chiffre, id_etat, date_expiration) VALUES
-  (1, 1, 'QR_U1P1_ACTIF',
+INSERT INTO qr_code (id_utilisateur, id_partenaire, id_inscription, code_chiffre, id_etat, date_expiration) VALUES
+  (1, 1, 1, 'QR_U1P1_ACTIF',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_QR' AND ref_abrev='ACTIF'),
     '2026-08-01'),
-  (2, 1, 'QR_U2P1_ACTIF',
+  (2, 1, 2, 'QR_U2P1_ACTIF',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_QR' AND ref_abrev='ACTIF'),
     '2026-09-15'),
-  (3, 2, 'QR_U3P2_EXPIRE',
+  (3, 2, NULL, 'QR_U3P2_EXPIRE',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_QR' AND ref_abrev='ACTIF'),
     '2026-05-01'),
-  (4, 1, 'QR_U4P1_INACTIF',
+  (4, 1, NULL, 'QR_U4P1_INACTIF',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_QR' AND ref_abrev='INACTIF'),
     '2026-12-31'),
-  (1, 2, 'QR_U1P2_ACTIF_PERMANENT',
+  (1, 2, NULL, 'QR_U1P2_ACTIF_PERMANENT',
     (SELECT id_ref FROM code_reference WHERE ref_domaine='STATUT_QR' AND ref_abrev='ACTIF'),
     NULL);
 
