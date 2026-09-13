@@ -18,11 +18,37 @@ INSERT INTO code_reference (ref_domaine, ref_abrev, ref_valeur, ref_description,
   ('STATUT_AVIS','PUBLIE','Publie','Avis visible sur le site',1),
   ('STATUT_AVIS','MASQUE','Masque','Avis cache/en attente de moderation',2),
   ('STATUT_AVIS','EN_ATTENTE','En attente','Avis en attente de moderation',3),
-  ('STATUT_AVIS','REFUSE','Refuse','Avis refuse par un administrateur',4);
+  ('STATUT_AVIS','REFUSE','Refuse','Avis refuse par un administrateur',4),
+  ('SECTEUR_ACTIVITE','SALLE_SPORT','Salle de sport','Salle de sport',1),
+  ('SECTEUR_ACTIVITE','COWORKING','Coworking','Espace de coworking',2),
+  ('SECTEUR_ACTIVITE','CINEMA','Cinema','Cinema',3),
+  ('SECTEUR_ACTIVITE','CONCERT_CONFERENCE','Concert / Conference','Concert ou conference',4),
+  ('SECTEUR_ACTIVITE','MUSEE_PARC','Musee / Parc','Musee ou parc a theme',5),
+  ('SECTEUR_ACTIVITE','COACHING','Coaching','Seances de coaching',6),
+  ('SECTEUR_ACTIVITE','CAFE_RESTAURANT','Cafe / Restaurant','Cafe ou restaurant',7),
+  ('SECTEUR_ACTIVITE','PARKING','Parking','Parking',8),
+  ('SECTEUR_ACTIVITE','HOTEL','Hotel','Hotel',9),
+  ('SECTEUR_ACTIVITE','CLINIQUE','Clinique','Clinique ou centre de massage',10),
+  ('SECTEUR_ACTIVITE','EVENT_SOIREE','Event / Soiree','Evenement ou soiree',11),
+  ('SECTEUR_ACTIVITE','TRANSPORT','Transport public','Transport en commun',12),
+  ('SECTEUR_ACTIVITE','BIBLIOTHEQUE','Bibliotheque','Bibliotheque publique',13),
+  ('SECTEUR_ACTIVITE','CLUB_SPORTIF','Club / equipe sportive','Club ou equipe sportive',14),
+  ('SECTEUR_ACTIVITE','AUTRE','Autre','Autre secteur',15),
+  ('MODE_POINTAGE','ACCES_CONTINU','Acces continu','Entree, sortie et pause autorisees',1),
+  ('MODE_POINTAGE','BILLET_UNIQUE','Billet unique','Une seule entree, pas de sortie ni pause',2),
+  ('MODE_POINTAGE','CARNET_CREDITS','Carnet / credits','Entrees repetees et limitees, pas de sortie ni pause',3),
+  ('MODE_POINTAGE','HORODATE','Horodate','Entree et sortie, pas de pause',4),
+  ('MODE_POINTAGE','ABONNEMENT_ILLIMITE','Abonnement illimite','Entrees repetees et illimitees pendant la validite',5);
 
-INSERT INTO partenaire (nom_etablissement, mot_de_passe, secteur_activite, adresse, email_contact, num_telephone, logo) VALUES
-  ('Mimers', SHA2('Partenaire@1!', 256), 'Salle de sport', 'route bouzayen', 'mimers@gmail.com', '22444446', 'mimers.png'),
-  ('Pathe',  SHA2('Partenaire@2!', 256), 'Cinema', 'mall of sousse', 'pathe@gmail.com', '22444445', 'pathe.png');
+INSERT INTO partenaire (nom_etablissement, mot_de_passe, id_secteur_activite, id_mode_pointage, adresse, email_contact, num_telephone, logo) VALUES
+  ('Mimers', SHA2('Partenaire@1!', 256),
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='SECTEUR_ACTIVITE' AND ref_abrev='SALLE_SPORT'),
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='MODE_POINTAGE' AND ref_abrev='ACCES_CONTINU'),
+    'route bouzayen', 'mimers@gmail.com', '22444446', 'mimers.png'),
+  ('Pathe',  SHA2('Partenaire@2!', 256),
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='SECTEUR_ACTIVITE' AND ref_abrev='CINEMA'),
+    (SELECT id_ref FROM code_reference WHERE ref_domaine='MODE_POINTAGE' AND ref_abrev='BILLET_UNIQUE'),
+    'mall of sousse', 'pathe@gmail.com', '22444445', 'pathe.png');
 
 INSERT INTO utilisateur (nom, prenom, mot_de_passe, date_naissance, id_genre, email, telephone) VALUES
   ('Abdelkefi', 'Emna', SHA2('Utili@1!', 256), '1995-03-14',

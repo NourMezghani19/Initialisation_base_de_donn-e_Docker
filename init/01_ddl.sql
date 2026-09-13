@@ -28,15 +28,18 @@ CREATE TABLE administrateur (
 );
 
 CREATE TABLE partenaire (
-  id_partenaire      INT AUTO_INCREMENT PRIMARY KEY,
-  nom_etablissement  VARCHAR(200) NOT NULL,
-  mot_de_passe       VARCHAR(255) NOT NULL,
-  secteur_activite   VARCHAR(100),
-  adresse            TEXT,
-  email_contact      VARCHAR(150) UNIQUE NOT NULL,
-  date_creation      DATETIME DEFAULT CURRENT_TIMESTAMP,
-  logo               VARCHAR(255),
-  num_telephone      VARCHAR(20) UNIQUE NOT NULL
+  id_partenaire        INT AUTO_INCREMENT PRIMARY KEY,
+  nom_etablissement    VARCHAR(200) NOT NULL,
+  mot_de_passe         VARCHAR(255) NOT NULL,
+  id_secteur_activite  INT,
+  id_mode_pointage     INT,
+  adresse              TEXT,
+  email_contact        VARCHAR(150) UNIQUE NOT NULL,
+  date_creation        DATETIME DEFAULT CURRENT_TIMESTAMP,
+  logo                 VARCHAR(255),
+  num_telephone        VARCHAR(20) UNIQUE NOT NULL,
+  FOREIGN KEY (id_secteur_activite) REFERENCES code_reference(id_ref) ON DELETE SET NULL,
+  FOREIGN KEY (id_mode_pointage)    REFERENCES code_reference(id_ref) ON DELETE SET NULL
 );
 
 CREATE TABLE utilisateur (
@@ -81,6 +84,8 @@ CREATE TABLE abonnement (
   description          VARCHAR(255),
   est_modele           BOOLEAN NOT NULL DEFAULT TRUE,
   id_abonnement_modele INT NULL,
+  nombre_credits       INT NULL,
+  credits_utilises     INT NOT NULL DEFAULT 0,
   FOREIGN KEY (id_partenaire)        REFERENCES partenaire(id_partenaire)           ON DELETE CASCADE,
   FOREIGN KEY (id_type_abonnement)   REFERENCES type_abonnement(id_type_abonnement) ON DELETE CASCADE,
   FOREIGN KEY (id_statut_abonnement) REFERENCES code_reference(id_ref)              ON DELETE RESTRICT,
@@ -123,6 +128,8 @@ CREATE TABLE session_pointage (
   id_partenaire INT NOT NULL,
   date_visite   DATE NOT NULL,
   heure_entree  TIME NOT NULL,
+  heure_pause   TIME DEFAULT NULL,
+  heure_reprise TIME DEFAULT NULL,
   heure_sortie  TIME DEFAULT NULL,
   FOREIGN KEY (id_qr)         REFERENCES qr_code(id_qr) ON DELETE CASCADE,
   FOREIGN KEY (id_partenaire) REFERENCES partenaire(id_partenaire) ON DELETE CASCADE
@@ -151,3 +158,5 @@ CREATE INDEX idx_abonnement_statut   ON abonnement (id_statut_abonnement, date_f
 CREATE INDEX idx_inscription_statut  ON inscription (id_statut_inscription);
 CREATE INDEX idx_avis_statut         ON avis (id_statut_avis);
 CREATE INDEX idx_avis_partenaire     ON avis (id_partenaire);
+CREATE INDEX idx_partenaire_secteur  ON partenaire (id_secteur_activite);
+CREATE INDEX idx_partenaire_mode     ON partenaire (id_mode_pointage);
